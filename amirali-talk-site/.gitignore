@@ -1,0 +1,9 @@
+config.php
+data/*.sqlite*
+data/install.lock
+uploads/media/*
+!uploads/media/.htaccess
+!uploads/media/index.html
+uploads/receipts/*
+!uploads/receipts/.htaccess
+!uploads/receipts/index.html
