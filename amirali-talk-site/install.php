@@ -18,7 +18,7 @@ $checks = [
     'قابل نوشتن بودن پوشه‌ی uploads' => is_writable(ROOT . '/uploads/media') && is_writable(ROOT . '/uploads/receipts'),
 ];
 $v = [
-    'driver' => post('driver', extension_loaded('pdo_mysql') ? 'mysql' : 'sqlite'),
+    'driver' => post('driver', extension_loaded('pdo_sqlite') ? 'sqlite' : 'mysql'),
     'host' => post('host', 'localhost'), 'port' => post('port', '3306'), 'name' => post('name'), 'user' => post('user'),
     'admin_user' => post('admin_user', 'admin'), 'site_name' => post('site_name', 'امیرعلی تاک'),
 ];
@@ -77,7 +77,7 @@ if (is_post()) {
 <main class="auth-box wide">
   <img src="<?= e(url('assets/img/logo-light.png')) ?>" alt="" class="auth-logo">
   <h1>نصب سایت</h1>
-  <p class="muted">اطلاعات دیتابیس را از بخش MySQL Databases در cPanel بردارید. اگر دیتابیس ندارید، گزینه‌ی SQLite را انتخاب کنید.</p>
+  <p class="muted">گزینه‌ی «ساده» را انتخاب کنید و فقط نام کاربری و رمز مدیر را وارد کنید. نیازی به ساخت دیتابیس نیست.</p>
 
   <ul class="checks">
     <?php foreach ($checks as $label => $ok): ?><li class="<?= $ok ? 'ok' : 'bad' ?>"><?= $ok ? '✓' : '✗' ?> <?= e($label) ?></li><?php endforeach; ?>
@@ -92,8 +92,8 @@ if (is_post()) {
       <div class="field">
         <label>نوع دیتابیس</label>
         <div class="seg">
-          <label><input type="radio" name="driver" value="mysql" <?= $v['driver'] === 'mysql' ? 'checked' : '' ?>> MySQL (پیشنهادی)</label>
-          <label><input type="radio" name="driver" value="sqlite" <?= $v['driver'] === 'sqlite' ? 'checked' : '' ?>> SQLite (بدون نیاز به دیتابیس)</label>
+          <label><input type="radio" name="driver" value="sqlite" <?= $v['driver'] === 'sqlite' ? 'checked' : '' ?>> ساده (بدون نیاز به دیتابیس، پیشنهادی)</label>
+          <label><input type="radio" name="driver" value="mysql" <?= $v['driver'] === 'mysql' ? 'checked' : '' ?>> MySQL (نیاز به ساخت دیتابیس در هاست)</label>
         </div>
       </div>
       <div class="grid2" data-mysql>
