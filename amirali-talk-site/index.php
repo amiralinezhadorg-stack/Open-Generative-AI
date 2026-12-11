@@ -1,4 +1,11 @@
 <?php
+if (PHP_VERSION_ID < 80000) {
+    header('Content-Type: text/html; charset=utf-8');
+    exit('<div dir="rtl" style="font-family:tahoma;max-width:560px;margin:60px auto;line-height:2">'
+        . '<h2>نسخه‌ی PHP هاست قدیمی است</h2>'
+        . '<p>نسخه‌ی فعلی: ' . PHP_VERSION . '. این سایت به PHP نسخه‌ی ۸ یا بالاتر نیاز دارد.</p>'
+        . '<p>در کنترل پنل هاست، بخش <b>Select PHP Version</b> (یا «انتخاب نسخه PHP») را باز کن، نسخه‌ی ۸.۱ یا ۸.۲ را انتخاب کن و این صفحه را دوباره باز کن.</p></div>');
+}
 require __DIR__ . '/inc/bootstrap.php';
 require __DIR__ . '/inc/layout.php';
 
